@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodo's Cart | منيو ديجيتال</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pistachio: #93c572; /* اللون المفضل لديك */
+            --dark: #0a0a0a;
+            --surface: #1a1a1a;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--dark); color: var(--text); padding-bottom: 100px; }
+
+        /* الهيدر */
+        header { 
+            background: linear-gradient(180deg, #152e06 0%, var(--dark) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .logo { font-size: 50px; margin-bottom: 10px; text-shadow: 0 0 20px var(--pistachio); }
+        h1 { font-size: 28px; color: var(--pistachio); letter-spacing: 1px; }
+        .sub-info { font-size: 14px; color: #aaa; margin-top: 5px; }
+
+        /* التصنيفات */
+        .categories {
+            position: sticky;
+            top: 0;
+            background: var(--dark);
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 15px;
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+        .cat-btn {
+            background: var(--surface);
+            color: white;
+            border: 1px solid #333;
+            padding: 8px 20px;
+            border-radius: 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .cat-btn.active { background: var(--pistachio); color: black; font-weight: bold; }
+
+        /* قائمة الطعام */
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        .menu-section { margin-bottom: 30px; }
+        .section-title { color: var(--pistachio); margin-bottom: 15px; border-right: 4px solid var(--pistachio); padding-right: 10px; font-size: 20px; }
+        
+        .item-card {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+        .item-card:active { border-color: var(--pistachio); }
+        .item-info h3 { font-size: 16px; margin-bottom: 4px; }
+        .price { color: var(--pistachio); font-weight: bold; font-family: sans-serif; }
+        
+        .add-btn {
+            background: var(--pistachio);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* شريط السلة العائم */
+        .cart-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: #25D366; /* لون الواتساب */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .cart-bar.active { display: flex; animation: slideUp 0.3s ease; }
+
+        @keyframes slideUp { from { bottom: -50px; } to { bottom: 20px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🛒</div>
+    <h1>DODO'S CART</h1>
+    <p class="sub-info">حارة الناعمة · الأوتستراد</p>
+    <p class="sub-info">📞 76/918648</p>
+</header>
+
+<div class="categories">
+    <button class="cat-btn active" onclick="filterMenu('all')">الكل</button>
+    <button class="cat-btn" onclick="filterMenu('burgers')">برغر 🍔</button>
+    <button class="cat-btn" onclick="filterMenu('subs')">ساندوتشات 🥖</button>
+</div>
+
+<div class="container" id="menu-container">
+    <!-- قسم البرغر -->
+    <div class="menu-section" data-category="burgers">
+        <h2 class="section-title">البرغر - Burgers</h2>
+        <div class="item-card">
+            <div class="item-info">
+                <h3>Angus Burger ⭐ (جديد)</h3>
+                <p class="price">650,000 L.L</p>
+            </div>
+            <button class="add-btn" onclick="addToCart('Angus Burger', 650000)">+</button>
+        </div>
+        <div class="item-card">
+            <div class="item-info">
+                <h3>Lebanese Burger</h3>
+                <p class="price">400,000 L.L</p>
+            </div>
+            <button class="add-btn" onclick="addToCart('Lebanese Burger', 400000)">+</button>
+        </div>
+        <div class="item-card">
+            <div class="item-info">
+                <h3>Dodo's Burger ⭐</h3>
+                <p class="price">550,000 L.L</p>
+            </div>
+            <button class="add-btn" onclick="addToCart('Dodos Burger', 550000)">+</button>
+        </div>
+    </div>
+
+    <!-- قسم الساندوتشات -->
+    <div class="menu-section" data-category="subs">
+        <h2 class="section-title">الساندوتشات - Subs</h2>
+        <div class="item-card">
+            <div class="item-info">
+                <h3>Crispy Sub</h3>
+                <p class="price">500,000 L.L</p>
+            </div>
+            <button class="add-btn" onclick="addToCart('Crispy Sub', 500000)">+</button>
+        </div>
+        <div class="item-card">
+            <div class="item-info">
+                <h3>Fajita Sub 🌶️</h3>
+                <p class="price">500,000 L.L</p>
+            </div>
+            <button class="add-btn" onclick="addToCart('Fajita Sub', 500000)">+</button>
+        </div>
+    </div>
+</div>
+
+<!-- زر السلة واتساب -->
+<div class="cart-bar" id="cart-bar" onclick="sendToWhatsApp()">
+    <span id="cart-count">0 أصناف</span>
+    <strong>أرسل الطلب عبر واتساب 💬</strong>
+    <span id="cart-total">0 L.L</span>
+</div>
+
+<script>
+    let cart = {};
+    let totalPrice = 0;
+    let itemCount = 0;
+
+    function addToCart(name, price) {
+        if (cart[name]) {
+            cart[name].qty++;
+        } else {
+            cart[name] = { price: price, qty: 1 };
+        }
+        totalPrice += price;
+        itemCount++;
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const bar = document.getElementById('cart-bar');
+        const countTxt = document.getElementById('cart-count');
+        const totalTxt = document.getElementById('cart-total');
+
+        if (itemCount > 0) {
+            bar.classList.add('active');
+            countTxt.innerText = `${itemCount} أصناف`;
+            totalTxt.innerText = `${totalPrice.toLocaleString()} ل.ل`;
+        }
+    }
+
+    function filterMenu(category) {
+        const sections = document.querySelectorAll('.menu-section');
+        const buttons = document.querySelectorAll('.cat-btn');
+        
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        sections.forEach(sec => {
+            if (category === 'all' || sec.getAttribute('data-category') === category) {
+                sec.style.display = 'block';
+            } else {
+                sec.style.display = 'none';
+            }
+        });
+    }
+
+    function sendToWhatsApp() {
+        const phoneNumber = "96176918648"; 
+        let message = "مرحباً ديدو، أرغب في طلب ما يلي:\n\n";
+        
+        for (const [name, data] of Object.entries(cart)) {
+            message += `• ${name} (عدد: ${data.qty})\n`;
+        }
+        
+        message += `\n💰 *المجموع الإجمالي: ${totalPrice.toLocaleString()} ل.ل*`;
+        
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
